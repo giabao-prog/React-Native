@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import {
   View,
@@ -43,7 +42,7 @@ export default function App() {
             </Text>
 
             <Text style={styles.mainTitle}>
-              Ghi nhớ nhanh
+              Góc ghi chú
             </Text>
           </View>
 
