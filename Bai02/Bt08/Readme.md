@@ -557,33 +557,6 @@ const styles = StyleSheet.create({
 - Quản lý khoảng cách.
 - Tạo giao diện thống nhất cho các component.
 
----
-
-# 14. Tổng kết vai trò
-
-| Thành phần | Vai trò |
-|---|---|
-| `App.js` | Quản lý hệ thống Navigation |
-| `HomeScreen` | Trang chủ và danh sách địa điểm |
-| `FavoriteScreen` | Danh sách yêu thích |
-| `ProfileScreen` | Thông tin cá nhân |
-| `DetailScreen` | Chi tiết địa điểm |
-| `AboutScreen` | Giới thiệu ứng dụng |
-| `SettingsScreen` | Cài đặt |
-| `ContactScreen` | Liên hệ |
-| `TravelHeader` | Header ứng dụng |
-| `DestinationCard` | Hiển thị địa điểm |
-| `CategoryList` | Hiển thị danh mục |
-| `FavoriteCard` | Hiển thị địa điểm yêu thích |
-| `ProfileInfo` | Hiển thị thông tin cá nhân |
-| `FlatList` | Hiển thị danh sách |
-| `Props` | Truyền dữ liệu giữa component |
-| `Tab Navigation` | Chuyển 3 màn hình chính |
-| `Drawer Navigation` | Mở chức năng phụ |
-| `Stack Navigation` | Chuyển sang trang chi tiết |
-| `Flexbox` | Bố trí giao diện |
-| `StyleSheet` | Thiết kế giao diện |
-| `Navigation Params` | Truyền dữ liệu giữa màn hình |
 
 Kết quả hiển thị:
 
