@@ -1,11 +1,10 @@
 Link ứng dụng Expo
 
 https://snack.expo.dev/@trangiabao/-travellingapp
-# Nội dung và vai trò của từng phần
 
-## 1. App.js
+App.js
 
-**Nội dung:**
+Nội dung:
 
 `App.js` là file chính của ứng dụng, chứa hệ thống điều hướng và kết nối các màn hình.
 
