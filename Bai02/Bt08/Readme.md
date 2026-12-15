@@ -17,11 +17,149 @@ Nội dung:
 - Kết nối các Screen với nhau.
 - Quản lý cấu trúc điều hướng của toàn bộ ứng dụng.
 
+```
+import React from 'react';
+import { Text } from 'react-native';
+
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+
+import HomeScreen from './screens/HomeScreen';
+import FavoriteScreen from './screens/FavoriteScreen';
+import ProfileScreen from './screens/ProfileScreen';
+import DetailScreen from './screens/DetailScreen';
+import AboutScreen from './screens/AboutScreen';
+import SettingsScreen from './screens/SettingsScreen';
+import ContactScreen from './screens/ContactScreen';
+
+const Stack = createNativeStackNavigator();
+const Tab = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
+
+function MainTabs() {
+  return (
+    <Tab.Navigator
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: '#2563EB',
+        tabBarInactiveTintColor: '#777',
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: '600',
+        },
+        tabBarStyle: {
+          height: 65,
+          paddingBottom: 8,
+          paddingTop: 5,
+        },
+      }}
+    >
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{
+          title: 'Trang chủ',
+          tabBarIcon: () => <Text>🏠</Text>,
+        }}
+      />
+
+      <Tab.Screen
+        name="Favorites"
+        component={FavoriteScreen}
+        options={{
+          title: 'Yêu thích',
+          tabBarIcon: () => <Text>❤️</Text>,
+        }}
+      />
+
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{
+          title: 'Cá nhân',
+          tabBarIcon: () => <Text>👤</Text>,
+        }}
+      />
+    </Tab.Navigator>
+  );
+}
+
+function MainDrawer() {
+  return (
+    <Drawer.Navigator
+      initialRouteName="Trang chủ"
+      screenOptions={{
+        headerShown: false,
+        drawerActiveTintColor: '#2563EB',
+        drawerLabelStyle: {
+          fontSize: 15,
+        },
+      }}
+    >
+      <Drawer.Screen
+        name="Trang chủ"
+        component={MainTabs}
+        options={{
+          drawerIcon: () => <Text>🏠</Text>,
+        }}
+      />
+
+      <Drawer.Screen
+        name="Giới thiệu"
+        component={AboutScreen}
+        options={{
+          drawerIcon: () => <Text>ℹ️</Text>,
+        }}
+      />
+
+      <Drawer.Screen
+        name="Cài đặt"
+        component={SettingsScreen}
+        options={{
+          drawerIcon: () => <Text>⚙️</Text>,
+        }}
+      />
+
+      <Drawer.Screen
+        name="Liên hệ"
+        component={ContactScreen}
+        options={{
+          drawerIcon: () => <Text>📞</Text>,
+        }}
+      />
+    </Drawer.Navigator>
+  );
+}
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Main"
+        screenOptions={{
+          headerShown: false,
+        }}
+      >
+        <Stack.Screen
+          name="Main"
+          component={MainDrawer}
+        />
+
+        <Stack.Screen
+          name="Chi tiết"
+          component={DetailScreen}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+```
+
 ---
 
-# 2. Screens
-
-## 2.1. HomeScreen.js
+## HomeScreen.js
 
 **Nội dung:**
 
@@ -36,13 +174,196 @@ Trang chủ của TravellingApp, hiển thị banner du lịch, danh mục và d
 - Sử dụng `DestinationCard` để hiển thị từng địa điểm.
 - Cho phép người dùng nhấn vào địa điểm để xem chi tiết.
 
-**Component sử dụng:**
+```
+import React from 'react';
 
-```text
-TravelHeader
-CategoryList
-DestinationCard
-FlatList
+import {
+  View,
+  Text,
+  Image,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+} from 'react-native';
+
+import TravelHeader from '../components/TravelHeader';
+import DestinationCard from '../components/DestinationCard';
+import CategoryList from '../components/CategoryList';
+
+const destinations = [
+  {
+    id: '1',
+    name: 'Nha Trang',
+    location: 'Khánh Hòa',
+    category: 'Biển',
+    image:
+      'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800',
+  },
+
+  {
+    id: '2',
+    name: 'Đà Lạt',
+    location: 'Lâm Đồng',
+    category: 'Núi',
+    image:
+      'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=800',
+  },
+
+  {
+    id: '3',
+    name: 'Đà Nẵng',
+    location: 'Đà Nẵng',
+    category: 'Biển',
+    image:
+      'https://images.unsplash.com/photo-1528127269322-539801943592?w=800',
+  },
+
+  {
+    id: '4',
+    name: 'Hội An',
+    location: 'Quảng Nam',
+    category: 'Văn hóa',
+    image:
+      'https://images.unsplash.com/photo-1528181304800-259b08848526?w=800',
+  },
+
+  {
+    id: '5',
+    name: 'Hạ Long',
+    location: 'Quảng Ninh',
+    category: 'Biển',
+    image:
+      'https://images.unsplash.com/photo-1528127269322-539801943592?w=800',
+  },
+
+  {
+    id: '6',
+    name: 'Sa Pa',
+    location: 'Lào Cai',
+    category: 'Núi',
+    image:
+      'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=800',
+  },
+];
+
+export default function HomeScreen({ navigation }) {
+  const openDetail = (item) => {
+    navigation
+      .getParent()
+      ?.getParent()
+      ?.navigate('Detail', {
+        destination: item,
+      });
+  };
+
+  const openDrawer = () => {
+    navigation.getParent()?.getParent()?.openDrawer();
+  };
+
+  return (
+    <ScrollView style={styles.container}>
+      <TravelHeader
+        title="TravellingApp"
+        subtitle="Khám phá Việt Nam"
+        onMenu={openDrawer}
+      />
+
+      <View style={styles.banner}>
+        <Image
+          source={{
+            uri: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1000',
+          }}
+          style={styles.bannerImage}
+        />
+
+        <View style={styles.overlay}>
+          <Text style={styles.bannerTitle}>
+            Khám phá Việt Nam
+          </Text>
+
+          <Text style={styles.bannerText}>
+            Những hành trình tuyệt vời đang chờ bạn
+          </Text>
+        </View>
+      </View>
+
+      <Text style={styles.heading}>
+        Danh mục
+      </Text>
+
+      <CategoryList />
+
+      <Text style={styles.heading}>
+        Địa điểm nổi bật
+      </Text>
+
+      <FlatList
+        data={destinations}
+        keyExtractor={(item) => item.id}
+        scrollEnabled={false}
+        contentContainerStyle={styles.list}
+        renderItem={({ item }) => (
+          <DestinationCard
+            destination={item}
+            onPress={() => openDetail(item)}
+          />
+        )}
+      />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F4F7FB',
+  },
+
+  banner: {
+    height: 220,
+    margin: 16,
+    borderRadius: 20,
+    overflow: 'hidden',
+  },
+
+  bannerImage: {
+    width: '100%',
+    height: '100%',
+  },
+
+  overlay: {
+    position: 'absolute',
+    left: 20,
+    right: 20,
+    bottom: 20,
+  },
+
+  bannerTitle: {
+    color: '#FFFFFF',
+    fontSize: 28,
+    fontWeight: 'bold',
+  },
+
+  bannerText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    marginTop: 6,
+  },
+
+  heading: {
+    fontSize: 21,
+    fontWeight: 'bold',
+    color: '#172033',
+    marginHorizontal: 16,
+    marginTop: 8,
+    marginBottom: 12,
+  },
+
+  list: {
+    paddingHorizontal: 16,
+    paddingBottom: 30,
+  },
+});
 ```
 
 ---
