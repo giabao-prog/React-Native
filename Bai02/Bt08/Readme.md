@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
 
 ---
 
-## 2.2. FavoriteScreen.js
+## FavoriteScreen.js
 
 **Nội dung:**
 
@@ -381,16 +381,92 @@ Màn hình hiển thị danh sách những địa điểm du lịch được yê
 - Sử dụng `FavoriteCard`.
 - Cho phép người dùng chọn địa điểm để xem chi tiết.
 
-**Component sử dụng:**
+```
+import React from 'react';
 
-```text
-FavoriteCard
-FlatList
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+} from 'react-native';
+
+import TravelHeader from '../components/TravelHeader';
+import FavoriteCard from '../components/FavoriteCard';
+
+const favorites = [
+  {
+    id: '1',
+    name: 'Nha Trang',
+    location: 'Khánh Hòa',
+    category: 'Biển',
+    image:
+      'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=800',
+  },
+  {
+    id: '2',
+    name: 'Đà Lạt',
+    location: 'Lâm Đồng',
+    category: 'Núi',
+    image:
+      'https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?w=800',
+  },
+  {
+    id: '3',
+    name: 'Hội An',
+    location: 'Quảng Nam',
+    category: 'Văn hóa',
+    image:
+      'https://images.unsplash.com/photo-1528181304800-259b08848526?w=800',
+  },
+];
+
+export default function FavoriteScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <TravelHeader
+        title="Yêu thích"
+        subtitle="Địa điểm đã lưu"
+        onMenu={() => navigation.getParent()?.getParent()?.openDrawer()}
+      />
+
+      <FlatList
+        data={favorites}
+        keyExtractor={item => item.id}
+        contentContainerStyle={styles.list}
+        renderItem={({ item }) => (
+          <FavoriteCard
+            destination={item}
+            onPress={() =>
+              navigation
+                .getParent()
+                ?.getParent()
+                ?.navigate('Chi tiết', {
+                  destination: item,
+                })
+            }
+          />
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FB',
+  },
+
+  list: {
+    padding: 16,
+  },
+});
 ```
 
 ---
 
-## 2.3. ProfileScreen.js
+## ProfileScreen.js
 
 **Nội dung:**
 
@@ -404,15 +480,85 @@ Màn hình thông tin cá nhân của người dùng.
 - Hiển thị lớp.
 - Hiển thị thông tin ứng dụng.
 
-**Component sử dụng:**
+```
+import React from 'react';
 
-```text
-ProfileInfo
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+} from 'react-native';
+
+import TravelHeader from '../components/TravelHeader';
+import ProfileInfo from '../components/ProfileInfo';
+
+export default function ProfileScreen({ navigation }) {
+  return (
+    <ScrollView style={styles.container}>
+      <TravelHeader
+        title="Cá nhân"
+        subtitle="Thông tin người dùng"
+        onMenu={() => navigation.getParent()?.getParent()?.openDrawer()}
+      />
+
+      <ProfileInfo
+        name="Trần Gia Bảo"
+        major="Công nghệ thông tin"
+        className="CĐ-CNTT18A06"
+      />
+
+      <View style={styles.card}>
+        <Text style={styles.title}>
+          Thông tin ứng dụng
+        </Text>
+
+        <Text style={styles.text}>
+          Tên ứng dụng: TravellingApp
+        </Text>
+
+        <Text style={styles.text}>
+          Phiên bản: 1.0
+        </Text>
+
+        <Text style={styles.text}>
+          Chủ đề: Du lịch Việt Nam
+        </Text>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F5F7FB',
+  },
+
+  card: {
+    backgroundColor: '#FFFFFF',
+    margin: 16,
+    padding: 20,
+    borderRadius: 18,
+  },
+
+  title: {
+    fontSize: 19,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+
+  text: {
+    fontSize: 15,
+    color: '#555',
+    marginVertical: 7,
+  },
+});
 ```
 
 ---
 
-## 2.4. DetailScreen.js
+## DetailScreen.js
 
 **Nội dung:**
 
@@ -428,11 +574,135 @@ Màn hình hiển thị thông tin chi tiết của địa điểm được ch�
 - Nhận dữ liệu từ `HomeScreen`.
 - Sử dụng Stack Navigation để chuyển màn hình.
 
-**Navigation Params:**
+```
+import React from 'react';
 
-```js
-navigation.navigate('Detail', {
-  destination: item,
+import {
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native';
+
+export default function DetailScreen({
+  route,
+  navigation,
+}) {
+  const { destination } = route.params;
+
+  return (
+    <ScrollView style={styles.container}>
+      <Image
+        source={{ uri: destination.image }}
+        style={styles.image}
+      />
+
+      <View style={styles.content}>
+        <Text style={styles.name}>
+          {destination.name}
+        </Text>
+
+        <Text style={styles.location}>
+          📍 {destination.location}
+        </Text>
+
+        <View style={styles.category}>
+          <Text style={styles.categoryText}>
+            {destination.category}
+          </Text>
+        </View>
+
+        <Text style={styles.heading}>
+          Giới thiệu
+        </Text>
+
+        <Text style={styles.description}>
+          {destination.name} là một địa điểm du lịch nổi
+          tiếng tại Việt Nam. Đây là nơi phù hợp để tham
+          quan, nghỉ dưỡng và khám phá những nét đẹp đặc
+          trưng của địa phương.
+        </Text>
+
+        <TouchableOpacity
+          style={styles.button}
+          onPress={() => navigation.goBack()}
+        >
+          <Text style={styles.buttonText}>
+            Quay lại
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+
+  image: {
+    width: '100%',
+    height: 300,
+  },
+
+  content: {
+    padding: 20,
+  },
+
+  name: {
+    fontSize: 30,
+    fontWeight: 'bold',
+  },
+
+  location: {
+    color: '#777',
+    marginTop: 8,
+  },
+
+  category: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#E5F0FF',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    marginTop: 15,
+  },
+
+  categoryText: {
+    color: '#2563EB',
+    fontWeight: 'bold',
+  },
+
+  heading: {
+    fontSize: 21,
+    fontWeight: 'bold',
+    marginTop: 25,
+  },
+
+  description: {
+    fontSize: 16,
+    lineHeight: 26,
+    color: '#555',
+    marginTop: 10,
+  },
+
+  button: {
+    backgroundColor: '#2563EB',
+    padding: 15,
+    borderRadius: 12,
+    alignItems: 'center',
+    marginTop: 25,
+  },
+
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
 });
 ```
 
@@ -440,7 +710,7 @@ Dữ liệu được truyền từ màn hình danh sách sang màn hình chi ti�
 
 ---
 
-## 2.5. AboutScreen.js
+## AboutScreen.js
 
 **Nội dung:**
 
@@ -454,9 +724,68 @@ Màn hình giới thiệu về ứng dụng TravellingApp.
 
 Màn hình được mở thông qua `Drawer Navigation`.
 
+```
+import React from 'react';
+
+import {
+  View,
+  Text,
+  StyleSheet,
+} from 'react-native';
+
+export default function AboutScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.icon}>🌏</Text>
+
+      <Text style={styles.title}>
+        TravellingApp
+      </Text>
+
+      <Text style={styles.text}>
+        Ứng dụng hỗ trợ khám phá các địa điểm du lịch
+        nổi tiếng tại Việt Nam.
+      </Text>
+
+      <Text style={styles.text}>
+        Ứng dụng được xây dựng bằng React Native.
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 25,
+    backgroundColor: '#F5F7FB',
+  },
+
+  icon: {
+    fontSize: 60,
+  },
+
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginVertical: 15,
+  },
+
+  text: {
+    textAlign: 'center',
+    fontSize: 16,
+    lineHeight: 25,
+    color: '#555',
+    marginBottom: 12,
+  },
+});
+```
+
 ---
 
-## 2.6. SettingsScreen.js
+## SettingsScreen.js
 
 **Nội dung:**
 
@@ -468,9 +797,75 @@ Màn hình cài đặt ứng dụng.
 - Tạo khu vực chức năng phụ cho ứng dụng.
 - Được truy cập thông qua Drawer.
 
+```
+import React from 'react';
+
+import {
+  View,
+  Text,
+  StyleSheet,
+} from 'react-native';
+
+export default function SettingsScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>
+        Cài đặt
+      </Text>
+
+      <View style={styles.item}>
+        <Text>🔔 Thông báo</Text>
+        <Text style={styles.blue}>Bật</Text>
+      </View>
+
+      <View style={styles.item}>
+        <Text>🌐 Ngôn ngữ</Text>
+        <Text>Tiếng Việt</Text>
+      </View>
+
+      <View style={styles.item}>
+        <Text>🌙 Chế độ tối</Text>
+        <Text style={styles.gray}>Tắt</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#F5F7FB',
+  },
+
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+
+  item: {
+    backgroundColor: '#FFFFFF',
+    padding: 20,
+    marginBottom: 10,
+    borderRadius: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+
+  blue: {
+    color: '#2563EB',
+  },
+
+  gray: {
+    color: '#777',
+  },
+});
+```
+
 ---
 
-## 2.7. ContactScreen.js
+## ContactScreen.js
 
 **Nội dung:**
 
@@ -482,11 +877,71 @@ Màn hình thông tin liên hệ.
 - Hiển thị thông tin người thực hiện ứng dụng.
 - Tạo chức năng liên hệ trong Drawer Navigation.
 
+```
+import React from 'react';
+
+import {
+  View,
+  Text,
+  StyleSheet,
+} from 'react-native';
+
+export default function ContactScreen() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.icon}>
+        📞
+      </Text>
+
+      <Text style={styles.title}>
+        Liên hệ
+      </Text>
+
+      <Text style={styles.text}>
+        Email: travellingapp@gmail.com
+      </Text>
+
+      <Text style={styles.text}>
+        Điện thoại: 0123 456 789
+      </Text>
+
+      <Text style={styles.text}>
+        Địa chỉ: Nha Trang, Khánh Hòa
+      </Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F5F7FB',
+    padding: 20,
+  },
+
+  icon: {
+    fontSize: 55,
+  },
+
+  title: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    marginVertical: 15,
+  },
+
+  text: {
+    fontSize: 16,
+    color: '#555',
+    marginVertical: 7,
+  },
+});
+```
+
 ---
 
-# 3. Components
-
-## 3.1. TravelHeader.js
+## TravelHeader.js
 
 **Nội dung:**
 
@@ -499,19 +954,109 @@ Tạo phần Header ở đầu trang.
 - Có nút mở Drawer.
 - Giúp giao diện các màn hình thống nhất.
 
-Ví dụ:
+```
+import React from 'react';
 
-```js
-<TravelHeader
-  title="TravellingApp"
-  subtitle="Khám phá Việt Nam"
-  onMenu={openDrawer}
-/>
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+
+export default function TravelHeader({
+  title,
+  subtitle,
+  onMenu,
+}) {
+  return (
+    <View style={styles.header}>
+      <TouchableOpacity
+        style={styles.menu}
+        onPress={onMenu}
+      >
+        <Text style={styles.menuText}>☰</Text>
+      </TouchableOpacity>
+
+      <View style={styles.middle}>
+        <Text style={styles.title}>
+          {title}
+        </Text>
+
+        <Text style={styles.subtitle}>
+          {subtitle}
+        </Text>
+      </View>
+
+      <View style={styles.logo}>
+        <Text style={styles.logoText}>
+          T
+        </Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+    backgroundColor: '#FFFFFF',
+  },
+
+  menu: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: '#EAF2FF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  menuText: {
+    fontSize: 23,
+    color: '#0B63F6',
+  },
+
+  middle: {
+    flex: 1,
+    marginLeft: 12,
+  },
+
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#172033',
+  },
+
+  subtitle: {
+    color: '#8A93A2',
+    fontSize: 12,
+    marginTop: 2,
+  },
+
+  logo: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: '#0B63F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  logoText: {
+    color: '#FFFFFF',
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+});
 ```
 
 ---
 
-## 3.2. DestinationCard.js
+## DestinationCard.js
 
 **Nội dung:**
 
@@ -526,30 +1071,208 @@ Tạo một thẻ hiển thị thông tin của một địa điểm du lịch.
 - Cho phép nhấn vào địa điểm.
 - Nhận dữ liệu thông qua `props`.
 
-Ví dụ:
+```
+import React from 'react';
 
-```js
-<DestinationCard
-  destination={item}
-  onPress={() => openDetail(item)}
-/>
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+
+export default function DestinationCard({ destination, onPress }) {
+  if (!destination) {
+    return null;
+  }
+
+  return (
+    <TouchableOpacity
+      style={styles.card}
+      onPress={onPress}
+      activeOpacity={0.8}
+    >
+      <Image
+        source={{ uri: destination.image }}
+        style={styles.image}
+      />
+
+      <View style={styles.content}>
+        <Text style={styles.name}>
+          {destination.name}
+        </Text>
+
+        <Text style={styles.location}>
+          📍 {destination.location}
+        </Text>
+
+        <View style={styles.bottom}>
+          <View style={styles.category}>
+            <Text style={styles.categoryText}>
+              {destination.category}
+            </Text>
+          </View>
+
+          <Text style={styles.detail}>
+            Xem chi tiết →
+          </Text>
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    overflow: 'hidden',
+    marginBottom: 16,
+    elevation: 3,
+  },
+
+  image: {
+    width: '100%',
+    height: 180,
+  },
+
+  content: {
+    padding: 15,
+  },
+
+  name: {
+    fontSize: 21,
+    fontWeight: 'bold',
+    color: '#172033',
+  },
+
+  location: {
+    fontSize: 14,
+    color: '#777777',
+    marginTop: 6,
+  },
+
+  bottom: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 12,
+  },
+
+  category: {
+    backgroundColor: '#E8F0FF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 15,
+  },
+
+  categoryText: {
+    color: '#1769FF',
+    fontWeight: 'bold',
+    fontSize: 12,
+  },
+
+  detail: {
+    color: '#1769FF',
+    fontWeight: 'bold',
+    fontSize: 13,
+  },
+});
 ```
 
 ---
 
-## 3.3. CategoryList.js
+## CategoryList.js
 
 **Nội dung:**
 
 Hiển thị danh sách các danh mục du lịch.
 
-Ví dụ:
+```
+import React from 'react';
 
-```text
-Biển
-Núi
-Văn hóa
-Thành phố
+import {
+  ScrollView,
+  TouchableOpacity,
+  Text,
+  StyleSheet,
+} from 'react-native';
+
+const items = [
+  'Tat ca',
+  'Bien',
+  'Nui',
+  'Van hoa',
+];
+
+export default function CategoryList({
+  current,
+  onChange,
+}) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      contentContainerStyle={styles.container}
+    >
+      {items.map(item => {
+        const active = current === item;
+
+        return (
+          <TouchableOpacity
+            key={item}
+            onPress={() => onChange(item)}
+            style={[
+              styles.button,
+              active && styles.active,
+            ]}
+          >
+            <Text
+              style={[
+                styles.text,
+                active && styles.activeText,
+              ]}
+            >
+              {item}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+  },
+
+  button: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E0E4EA',
+    paddingHorizontal: 17,
+    paddingVertical: 9,
+    borderRadius: 22,
+    marginRight: 9,
+  },
+
+  active: {
+    backgroundColor: '#0B63F6',
+    borderColor: '#0B63F6',
+  },
+
+  text: {
+    color: '#555',
+    fontWeight: '600',
+  },
+
+  activeText: {
+    color: '#FFFFFF',
+  },
+});
 ```
 
 **Vai trò:**
@@ -560,7 +1283,7 @@ Thành phố
 
 ---
 
-## 3.4. FavoriteCard.js
+## FavoriteCard.js
 
 **Nội dung:**
 
@@ -574,18 +1297,94 @@ Tạo thẻ hiển thị một địa điểm trong danh sách yêu thích.
 - Hiển thị danh mục.
 - Cho phép nhấn để xem chi tiết.
 
-Ví dụ:
+```
+import React from 'react';
 
-```js
-<FavoriteCard
-  destination={item}
-  onPress={() => openDetail(item)}
-/>
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
+
+export default function FavoriteCard({ destination, onPress }) {
+  if (!destination) {
+    return null;
+  }
+
+  return (
+    <TouchableOpacity
+      style={styles.card}
+      onPress={onPress}
+      activeOpacity={0.8}
+    >
+      <Image
+        source={{ uri: destination.image }}
+        style={styles.image}
+      />
+
+      <View style={styles.content}>
+        <Text style={styles.name}>
+          {destination.name}
+        </Text>
+
+        <Text style={styles.location}>
+          📍 {destination.location}
+        </Text>
+
+        <Text style={styles.category}>
+          {destination.category}
+        </Text>
+      </View>
+    </TouchableOpacity>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    marginBottom: 14,
+    overflow: 'hidden',
+    elevation: 3,
+  },
+
+  image: {
+    width: 120,
+    height: 120,
+  },
+
+  content: {
+    flex: 1,
+    padding: 14,
+    justifyContent: 'center',
+  },
+
+  name: {
+    fontSize: 19,
+    fontWeight: 'bold',
+    color: '#172033',
+  },
+
+  location: {
+    fontSize: 14,
+    color: '#777777',
+    marginTop: 7,
+  },
+
+  category: {
+    color: '#1769FF',
+    fontWeight: 'bold',
+    marginTop: 8,
+  },
+});
 ```
 
 ---
 
-## 3.5. ProfileInfo.js
+## ProfileInfo.js
 
 **Nội dung:**
 
@@ -599,284 +1398,97 @@ Tạo khu vực hiển thị thông tin cá nhân.
 - Hiển thị lớp.
 - Tách phần thông tin cá nhân thành một component riêng.
 
----
-
-# 4. Navigation
-
-## 4.1. NavigationContainer
-
-**Nội dung:**
-
-```js
-<NavigationContainer>
 ```
-
-**Vai trò:**
-
-Là thành phần bao bọc toàn bộ hệ thống Navigation của ứng dụng.
-
----
-
-## 4.2. Tab Navigation
-
-**Nội dung:**
-
-```js
-const Tab = createBottomTabNavigator();
-```
-
-**Vai trò:**
-
-Tạo thanh điều hướng phía dưới để chuyển giữa 3 màn hình chính:
-
-```text
-Trang chủ
-Yêu thích
-Cá nhân
-```
-
----
-
-## 4.3. Drawer Navigation
-
-**Nội dung:**
-
-```js
-const Drawer = createDrawerNavigator();
-```
-
-**Vai trò:**
-
-Tạo menu bên cạnh ứng dụng.
-
-Các chức năng:
-
-```text
-Giới thiệu
-Cài đặt
-Liên hệ
-```
-
----
-
-## 4.4. Stack Navigation
-
-**Nội dung:**
-
-```js
-const Stack = createNativeStackNavigator();
-```
-
-**Vai trò:**
-
-Quản lý việc chuyển đến màn hình chi tiết.
-
-Ví dụ:
-
-```text
-Trang chủ
-   ↓
-Nhấn địa điểm
-   ↓
-Chi tiết địa điểm
-```
-
----
-
-# 5. Dữ liệu địa điểm
-
-**Nội dung:**
-
-Dữ liệu các địa điểm được lưu trong một mảng.
-
-Ví dụ:
-
-```js
-const destinations = [
-  {
-    id: '1',
-    name: 'Nha Trang',
-    location: 'Khánh Hòa',
-    category: 'Biển',
-    image: 'URL hình ảnh',
-  },
-];
-```
-
-**Vai trò:**
-
-- Lưu thông tin các địa điểm.
-- Cung cấp dữ liệu cho `FlatList`.
-- Truyền dữ liệu cho `DestinationCard`.
-- Truyền dữ liệu sang `DetailScreen`.
-
-Ứng dụng có ít nhất 6 địa điểm:
-
-```text
-Nha Trang
-Đà Lạt
-Đà Nẵng
-Hội An
-Hạ Long
-Sa Pa
-```
-
----
-
-# 6. FlatList
-
-**Nội dung:**
-
-```js
-<FlatList
-  data={destinations}
-  renderItem={({ item }) => (
-    <DestinationCard destination={item} />
-  )}
-/>
-```
-
-**Vai trò:**
-
-- Hiển thị danh sách địa điểm.
-- Tự động lặp qua dữ liệu.
-- Tạo giao diện danh sách dễ quản lý.
-- Phù hợp với ứng dụng có nhiều dữ liệu.
-
----
-
-# 7. Props
-
-**Nội dung:**
-
-Props được sử dụng để truyền dữ liệu từ component cha xuống component con.
-
-Ví dụ:
-
-```js
-<DestinationCard
-  destination={item}
-  onPress={() => openDetail(item)}
-/>
-```
-
-**Vai trò:**
-
-- Truyền thông tin địa điểm.
-- Truyền sự kiện nhấn.
-- Giúp component có thể tái sử dụng.
-
----
-
-# 8. Navigation Params
-
-**Nội dung:**
-
-```js
-navigation.navigate('Detail', {
-  destination: item,
-});
-```
-
-**Vai trò:**
-
-Truyền thông tin của địa điểm được chọn từ `HomeScreen` sang `DetailScreen`.
-
----
-
-# 9. Image
-
-**Nội dung:**
-
-```js
-<Image
-  source={{ uri: destination.image }}
-  style={styles.image}
-/>
-```
-
-**Vai trò:**
-
-Hiển thị hình ảnh của các địa điểm du lịch và banner.
-
----
-
-# 10. TouchableOpacity
-
-**Nội dung:**
-
-```js
-<TouchableOpacity
-  onPress={onPress}
->
-```
-
-**Vai trò:**
-
-- Tạo nút hoặc khu vực có thể nhấn.
-- Xử lý sự kiện khi người dùng chọn địa điểm.
-- Chuyển sang màn hình chi tiết.
-
----
-
-# 11. Flexbox
-
-**Nội dung:**
-
-```js
-bottom: {
-  flexDirection: 'row',
-  justifyContent: 'space-between',
-  alignItems: 'center',
+import React from 'react';
+
+import {
+  View,
+  Text,
+  StyleSheet,
+} from 'react-native';
+
+export default function ProfileInfo({
+  name,
+  major,
+  className,
+}) {
+  return (
+    <View style={styles.box}>
+      <View style={styles.avatar}>
+        <Text style={styles.avatarText}>
+          B
+        </Text>
+      </View>
+
+      <Text style={styles.name}>
+        {name}
+      </Text>
+
+      <Text style={styles.major}>
+        {major}
+      </Text>
+
+      <View style={styles.classBox}>
+        <Text style={styles.classText}>
+          {className}
+        </Text>
+      </View>
+    </View>
+  );
 }
-```
 
-**Vai trò:**
-
-- Sắp xếp các thành phần giao diện.
-- Căn chỉnh nội dung theo hàng hoặc cột.
-- Tạo bố cục responsive.
-- Được sử dụng nhiều trong các Card và Header.
-
----
-
-# 12. ScrollView
-
-**Nội dung:**
-
-```js
-<ScrollView>
-  ...
-</ScrollView>
-```
-
-**Vai trò:**
-
-Cho phép người dùng cuộn nội dung trên màn hình khi nội dung dài hơn kích thước thiết bị.
-
----
-
-# 13. StyleSheet
-
-**Nội dung:**
-
-```js
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F4F7FB',
+  box: {
+    backgroundColor: '#FFFFFF',
+    margin: 16,
+    borderRadius: 20,
+    padding: 25,
+    alignItems: 'center',
+  },
+
+  avatar: {
+    width: 95,
+    height: 95,
+    borderRadius: 48,
+    backgroundColor: '#0B63F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  avatarText: {
+    color: '#FFFFFF',
+    fontSize: 42,
+    fontWeight: 'bold',
+  },
+
+  name: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#172033',
+    marginTop: 14,
+  },
+
+  major: {
+    color: '#777',
+    marginTop: 5,
+  },
+
+  classBox: {
+    backgroundColor: '#EAF2FF',
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    marginTop: 12,
+  },
+
+  classText: {
+    color: '#0B63F6',
+    fontWeight: 'bold',
   },
 });
 ```
 
-**Vai trò:**
-
-- Tạo giao diện cho ứng dụng.
-- Quản lý màu sắc.
-- Quản lý kích thước.
-- Quản lý khoảng cách.
-- Tạo giao diện thống nhất cho các component.
-
+---
 
 Kết quả hiển thị:
 
