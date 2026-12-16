@@ -1,4 +1,4 @@
-link bai: https://snack.expo.dev/@trangiabao/animateapp?
+link bai: https://snack.expo.dev/@trangiabao/animateapp
 
 App.js 
 
